@@ -1,4 +1,4 @@
-# Entrevista Pré-Matrícula · Senac Uberlândia
+# Sistema Senac
 
 Sistema interno para cadastro por senha de atendimento, formulário, entrevista e acompanhamento de turmas. A tela Relatórios inclui uma planilha filtrável e download em XLSX.
 
