@@ -1,0 +1,554 @@
+[
+  [
+    1,
+    "Nome completo",
+    "Candidato no cadastro e A1",
+    "Gerar iniciais; excluir nome do CSV"
+  ],
+  [
+    2,
+    "Idade",
+    "A2",
+    "Alertas para menores de 16 e 18"
+  ],
+  [
+    3,
+    "Telefone",
+    "—",
+    "Descartado por privacidade"
+  ],
+  [
+    4,
+    "E-mail",
+    "—",
+    "Descartado por privacidade"
+  ],
+  [
+    5,
+    "Autorização de contato",
+    "—",
+    "Descartado"
+  ],
+  [
+    6,
+    "Observação da senha",
+    "numero_senha",
+    "Extrair apenas o número"
+  ],
+  [
+    7,
+    "Dia a dia imaginado",
+    "F1",
+    "Linha de base"
+  ],
+  [
+    8,
+    "Experiência anterior",
+    "F3",
+    "Direta"
+  ],
+  [
+    9,
+    "Motivação",
+    "F4",
+    "Direta"
+  ],
+  [
+    10,
+    "Objetivos profissionais",
+    "F5",
+    "Direta"
+  ],
+  [
+    11,
+    "Perfil ligado à enfermagem",
+    "F6",
+    "Reescrita"
+  ],
+  [
+    12,
+    "Disposição para estudar",
+    "—",
+    "Sem equivalente direto"
+  ],
+  [
+    13,
+    "Atividades de interesse",
+    "M2-1",
+    "Múltipla escolha"
+  ],
+  [
+    14,
+    "Atividades inseguras",
+    "M2-2",
+    "Múltipla escolha"
+  ],
+  [
+    15,
+    "Diferença entre enfermeiro e técnico",
+    "—",
+    "Sem equivalente"
+  ],
+  [
+    16,
+    "Interesse após apresentação",
+    "M2-3",
+    "Comparar com F1"
+  ],
+  [
+    17,
+    "Reflexão sobre situações",
+    "M2-4",
+    "Direta"
+  ],
+  [
+    18,
+    "Reação às situações",
+    "M2-5",
+    "Direta"
+  ],
+  [
+    19,
+    "Medos na enfermagem",
+    "M2-6",
+    "Múltipla escolha"
+  ],
+  [
+    20,
+    "De zero (não gosto) a dez (amo), quanto você gosta de estudar?",
+    "D1",
+    "Escala de 0 a 10"
+  ],
+  [
+    21,
+    "Há quanto tempo você terminou o Ensino Médio?",
+    "D2",
+    "Direta"
+  ],
+  [
+    22,
+    "Na escola, de qual(is) matéria(s) você mais gostava ou tinha mais facilidade?",
+    "D5",
+    "Direta"
+  ],
+  [
+    23,
+    "Na escola, de qual(is) matéria(s) você menos gostava ou tinha mais dificuldade?",
+    "D6",
+    "Direta"
+  ],
+  [
+    24,
+    "Quando você está realizando algum curso, como organiza sua rotina de estudos?",
+    "D7",
+    "Direta"
+  ],
+  [
+    25,
+    "Quando você realiza alguma atividade escolar, prefere trabalhar sozinho ou em grupo? Por quê?",
+    "D8",
+    "Direta"
+  ],
+  [
+    26,
+    "Como você se sente quando um chefe ou professor dá uma devolutiva sobre o seu desempenho?",
+    "D9",
+    "Direta"
+  ],
+  [
+    27,
+    "Quais dessas opções você acredita que serão sua maior dificuldade no curso?",
+    "D10",
+    "Múltipla escolha"
+  ],
+  [
+    28,
+    "Quais desses temas lhe parecem mais desafiadores?",
+    "M2-7",
+    "Múltipla escolha"
+  ],
+  [
+    29,
+    "Você se sente disposto a criar estratégias para desenvolver os pontos mais desafiadores?",
+    "M2-8",
+    "Múltipla escolha"
+  ],
+  [
+    30,
+    "Sente-se disposto a trabalhar na metodologia com o aluno como protagonista?",
+    "M2-9",
+    "Direta"
+  ],
+  [
+    31,
+    "Você se considera alguém que busca informações e soluções quando encontra dificuldades?",
+    "M2-10",
+    "Direta"
+  ],
+  [
+    32,
+    "Quando não compreende um conteúdo, o que costuma fazer?",
+    "M2-11",
+    "Direta"
+  ],
+  [
+    33,
+    "Como avalia sua disposição para estudar fora do horário das aulas?",
+    "M2-12",
+    "Direta"
+  ],
+  [
+    34,
+    "Estaria disposto(a) a participar de atividades de apoio e recuperação?",
+    "M2-13",
+    "Direta"
+  ],
+  [
+    35,
+    "Como se sente em relação ao trabalho em grupo?",
+    "M2-14",
+    "Direta"
+  ],
+  [
+    36,
+    "Em um trabalho em grupo, qual costuma ser sua postura?",
+    "M2-15",
+    "Direta"
+  ],
+  [
+    37,
+    "Sente-se confortável para apresentar ideias, opiniões ou resultados?",
+    "M2-16",
+    "Direta"
+  ],
+  [
+    38,
+    "Como costuma lidar com opiniões diferentes das suas?",
+    "M2-17",
+    "Direta"
+  ],
+  [
+    39,
+    "Está disposto a seguir as regras do curso?",
+    "M2-18",
+    "Direta"
+  ],
+  [
+    40,
+    "Está disposto a aprender a usar os ambientes virtuais e ferramentas digitais?",
+    "M2-19",
+    "Direta"
+  ],
+  [
+    41,
+    "Acredita que esse modelo de aprendizagem combina com seu perfil?",
+    "M2-20",
+    "Direta"
+  ],
+  [
+    42,
+    "Explique sua resposta anterior",
+    "M2-21",
+    "Direta"
+  ],
+  [
+    43,
+    "O que o Senac pode oferecer para apoiar sua aprendizagem e o que dependerá do seu comprometimento?",
+    "M2-22",
+    "Direta"
+  ],
+  [
+    44,
+    "Existe algum aspecto que faça você repensar sua decisão de matrícula?",
+    "M2-23",
+    "Direta"
+  ],
+  [
+    45,
+    "Se sim, quais aspectos?",
+    "M2-24",
+    "Direta"
+  ],
+  [
+    46,
+    "Você compreende qual será o papel do professor e do aluno? Explique",
+    "M2-25",
+    "Direta"
+  ],
+  [
+    47,
+    "Ciente das 400 horas de estágio obrigatório a cumprir nos períodos do calendário?",
+    "M2-26",
+    "Direta"
+  ],
+  [
+    48,
+    "Você possui filhos ou pessoas de quem você cuida?",
+    "B2",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    49,
+    "Você possui rede de apoio para cuidar dessas pessoas?",
+    "B3",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    50,
+    "Você trabalha atualmente ou está em busca de trabalho?",
+    "B4",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    51,
+    "Qual o horário de entrada e saída no seu trabalho atual?",
+    "B5",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    52,
+    "Quais meios de transporte você dispõe para vir para as aulas no SENAC?",
+    "B6",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    53,
+    "Seu trabalho pode interferir nas aulas?",
+    "B7",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    54,
+    "Está ciente de que o curso possui aulas de segunda a sexta-feira?",
+    "C1",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    55,
+    "Está ciente de que o curso ocorre das 9h às 13h (turma da manhã) ou das 19h às 22h (turma da noite), e que atrasos podem comprometer seu desenvolvimento?",
+    "C2",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    56,
+    "Como é a sua rotina?",
+    "B1",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    57,
+    "Está ciente de que mudanças no trabalho podem gerar prejuízo no percentual de faltas?",
+    "C3",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    58,
+    "Você possui acesso estável à internet e computador?",
+    "B8",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    59,
+    "Como avalia seu nível de conhecimento em informática?",
+    "B9",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    60,
+    "Entende que seria importante algum apoio específico ao seu aprendizado? Qual e por quê?",
+    "B10",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    61,
+    "Você se considera uma pessoa pontual ou, devido à vida corrida, costuma estar atrasado? Explique.",
+    "E11",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    62,
+    "Quando você assume uma responsabilidade, você se preocupa em cumpri-la?",
+    "E12",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    63,
+    "Como reage quando percebe que cometeu um erro?",
+    "E1",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    64,
+    "Como se sente trabalhando em equipe?",
+    "E2",
+    "Deslocada para Formulário do Candidato"
+  ],
+  [
+    65,
+    "Colabora quando a tarefa desagrada",
+    "—",
+    "Sem equivalente direto; dimensão coberta por E7"
+  ],
+  [
+    66,
+    "Como você se sente ao conversar com pessoas preocupadas ou fragilizadas?",
+    "E4",
+    "Formulário do Candidato"
+  ],
+  [
+    67,
+    "Se você estiver com dificuldade em realizar alguma tarefa, pede ajuda?",
+    "E5",
+    "Formulário do Candidato"
+  ],
+  [
+    68,
+    "Descreva como você pede ajuda quando não sabe realizar uma atividade",
+    "E6",
+    "Formulário do Candidato"
+  ],
+  [
+    69,
+    "Imagine que você está conduzindo um carro numa avenida com limite de 30 km/h. Você não concorda com o limite e pode escolher a velocidade. O que você escolhe?",
+    "E7",
+    "Formulário do Candidato"
+  ],
+  [
+    70,
+    "Como você se sente quando precisa realizar uma atividade nova pela primeira vez?",
+    "E8",
+    "Formulário do Candidato"
+  ],
+  [
+    71,
+    "Para você, o que significa tratar uma pessoa com dignidade quando ela está em um momento de fragilidade?",
+    "E9",
+    "Formulário do Candidato"
+  ],
+  [
+    72,
+    "Você se considera uma pessoa paciente para ouvir e compreender outras pessoas?",
+    "E10",
+    "Formulário do Candidato"
+  ],
+  [
+    73,
+    "Ciente de que o estágio é aquele para o qual o aluno é direcionado pelo SENAC?",
+    "M2-27",
+    "Direta"
+  ],
+  [
+    74,
+    "O estágio não é garantido no mesmo horário do curso. Ciente e de acordo?",
+    "M2-28",
+    "Direta"
+  ],
+  [
+    75,
+    "Ciente de que faltas no estágio podem atrasar a conclusão do curso?",
+    "M2-29",
+    "Direta"
+  ],
+  [
+    76,
+    "Você já conhecia essas exigências?",
+    "M2-30",
+    "Direta"
+  ],
+  [
+    77,
+    "Após conhecê-las, está ciente da necessidade de atendê-las?",
+    "M2-31",
+    "Direta"
+  ],
+  [
+    78,
+    "Caso a resposta anterior seja não, justifique",
+    "M2-32",
+    "Direta"
+  ],
+  [
+    79,
+    "Está disposto a participar de projetos integradores e práticos?",
+    "M2-33",
+    "Direta"
+  ],
+  [
+    80,
+    "Ciente e de acordo com o modelo pedagógico SENAC (MPS)?",
+    "M2-34",
+    "Direta"
+  ],
+  [
+    81,
+    "Existe algo mais que gostaria de compartilhar sobre sua trajetória?",
+    "M2-35",
+    "Direta"
+  ],
+  [
+    82,
+    "Compreende e está ciente das regras de frequência, do mínimo de 75% e da carga horária de estágio?",
+    "M2-36",
+    "Direta"
+  ],
+  [
+    83,
+    "Confirmação: existe algum aspecto que faça você repensar sua decisão de matrícula?",
+    "M2-37",
+    "Direta"
+  ],
+  [
+    84,
+    "Justifique a resposta anterior",
+    "M2-38",
+    "Direta"
+  ],
+  [
+    85,
+    "Diante de todos os pontos apresentados, está certo da sua escolha?",
+    "M2-39",
+    "Direta"
+  ],
+  [
+    86,
+    "Se necessário, justifique",
+    "M2-40",
+    "Direta"
+  ],
+  [
+    87,
+    "Solicitação de aproveitamento?",
+    "M2-41",
+    "Direta"
+  ],
+  [
+    88,
+    "Observações sobre aproveitamento",
+    "M2-42",
+    "Direta"
+  ],
+  [
+    89,
+    "Observações do entrevistador sobre a entrevista",
+    "M2-43",
+    "Rótulo corrigido: observações sobre aproveitamento"
+  ],
+  [
+    90,
+    "Nome do entrevistador",
+    "M2-44",
+    "Rótulo corrigido: observações do entrevistador"
+  ],
+  [
+    91,
+    "Data da entrevista",
+    "M2-45",
+    "Preenchimento pelo usuário logado indisponível nesta página"
+  ],
+  [
+    92,
+    "Questão de entrevista",
+    "M2-46",
+    "Padrão hoje"
+  ]
+]
