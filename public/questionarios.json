@@ -1,0 +1,729 @@
+{
+  "A1": {
+    "label": "Candidato",
+    "type": "name",
+    "required": true,
+    "help": "Como você quer ser identificado nesta entrevista."
+  },
+  "A2": {
+    "label": "Idade",
+    "type": "integer",
+    "required": true
+  },
+  "A3": {
+    "label": "Turno pretendido",
+    "type": "choice",
+    "required": true,
+    "options": [
+      "Manhã (9h às 13h)",
+      "Noite (19h às 22h)",
+      "Ainda não decidi"
+    ]
+  },
+  "A4": {
+    "label": "Data",
+    "type": "date"
+  },
+  "B1": {
+    "label": "Como é a sua rotina?",
+    "type": "text"
+  },
+  "B2": {
+    "label": "Você possui filhos ou pessoas de quem você cuida?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "B3": {
+    "label": "Você possui rede de apoio para cuidar dessas pessoas?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não",
+      "Não se aplica"
+    ]
+  },
+  "B4": {
+    "label": "Você trabalha atualmente ou está em busca de trabalho?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não",
+      "Estou em busca de trabalho"
+    ]
+  },
+  "B5": {
+    "label": "Qual o horário de entrada e saída no seu trabalho atual?",
+    "type": "text"
+  },
+  "B6": {
+    "label": "Quais meios de transporte você dispõe para vir para as aulas no SENAC?",
+    "type": "multi",
+    "options": [
+      "Carro",
+      "Moto",
+      "Ônibus",
+      "Bicicleta",
+      "A pé",
+      "Transporte de aplicativo"
+    ]
+  },
+  "B7": {
+    "label": "Seu trabalho pode interferir nas aulas?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não",
+      "Não se aplica"
+    ]
+  },
+  "B8": {
+    "label": "Você possui acesso estável à internet e computador?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "B9": {
+    "label": "Como avalia seu nível de conhecimento em informática?",
+    "type": "choice",
+    "options": [
+      "Ótimo",
+      "Bom",
+      "Regular",
+      "Fraco"
+    ]
+  },
+  "B10": {
+    "label": "Entende que seria importante algum apoio específico ao seu aprendizado? Qual e por quê?",
+    "type": "text"
+  },
+  "C1": {
+    "label": "Está ciente de que o curso possui aulas de segunda a sexta-feira?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "C2": {
+    "label": "Está ciente de que o curso ocorre das 9h às 13h (turma da manhã) ou das 19h às 22h (turma da noite), e que atrasos podem comprometer seu desenvolvimento?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "C3": {
+    "label": "Está ciente de que mudanças no trabalho podem gerar prejuízo no percentual de faltas?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "D1": {
+    "label": "De zero (não gosto) a dez (amo), quanto você gosta de estudar?",
+    "type": "scale"
+  },
+  "D2": {
+    "label": "Há quanto tempo você terminou o Ensino Médio?",
+    "type": "choice",
+    "options": [
+      "Ainda estou cursando",
+      "De 0 a 1 ano",
+      "De 1 a 5 anos",
+      "De 6 a 10 anos",
+      "Mais de 10 anos"
+    ]
+  },
+  "D3": {
+    "label": "Você realizou algum curso após finalizar o Ensino Médio? Se sim, qual(is)?",
+    "type": "text"
+  },
+  "D4": {
+    "label": "Você já parou algum curso? Por quê?",
+    "type": "text"
+  },
+  "D5": {
+    "label": "Na escola, de qual(is) matéria(s) você mais gostava ou tinha mais facilidade?",
+    "type": "choice",
+    "options": [
+      "Língua Portuguesa",
+      "Redação – interpretação de textos",
+      "Matemática",
+      "Biologia",
+      "Outra"
+    ]
+  },
+  "D6": {
+    "label": "Na escola, de qual(is) matéria(s) você menos gostava ou tinha mais dificuldade?",
+    "type": "choice",
+    "options": [
+      "Língua Portuguesa",
+      "Redação – interpretação de textos",
+      "Matemática",
+      "Biologia",
+      "Outra"
+    ]
+  },
+  "D7": {
+    "label": "Quando você está realizando algum curso, como organiza sua rotina de estudos?",
+    "type": "choice",
+    "options": [
+      "Cronograma fixo",
+      "Quando sobra tempo",
+      "Não costumo estudar",
+      "Só na sala de aula"
+    ]
+  },
+  "D8": {
+    "label": "Quando você realiza alguma atividade escolar, prefere trabalhar sozinho ou em grupo? Por quê?",
+    "type": "text"
+  },
+  "D9": {
+    "label": "Como você se sente quando um chefe ou professor dá uma devolutiva sobre o seu desempenho?",
+    "type": "choice",
+    "options": [
+      "Bem, uso para crescer",
+      "Fico chateado, mas aceito",
+      "Ignoro",
+      "Não gosto"
+    ]
+  },
+  "D10": {
+    "label": "Quais dessas opções você acredita que serão sua maior dificuldade no curso?",
+    "type": "multi",
+    "options": [
+      "Teoria",
+      "Prática",
+      "Gestão do tempo",
+      "Uso de tecnologias",
+      "Leitura e interpretação de texto",
+      "Cálculos matemáticos",
+      "Realização de relatórios",
+      "Trabalhar em equipe",
+      "Ser responsável pelo meu próprio aprendizado"
+    ]
+  },
+  "D11": {
+    "label": "Em quais dessas opções você acredita que terá mais facilidade no curso?",
+    "type": "multi",
+    "options": [
+      "Teoria",
+      "Prática",
+      "Gestão do tempo",
+      "Uso de tecnologias",
+      "Leitura e interpretação de texto",
+      "Cálculos matemáticos",
+      "Realização de relatórios",
+      "Trabalhar em equipe",
+      "Ser responsável pelo meu próprio aprendizado"
+    ]
+  },
+  "D12": {
+    "label": "O curso Técnico em Enfermagem exige que o aluno leia um volume importante de conteúdo e realize numerosas atividades escritas e práticas. Como você se sente com relação a isso?",
+    "type": "text"
+  },
+  "E1": {
+    "label": "Como reage quando percebe que cometeu um erro?",
+    "type": "choice",
+    "options": [
+      "Procuro identificar a causa e corrigir",
+      "Fico inseguro(a), mas busco ajuda",
+      "Tenho dificuldade em lidar com erros"
+    ]
+  },
+  "E2": {
+    "label": "Como se sente trabalhando em equipe?",
+    "type": "choice",
+    "options": [
+      "Muito confortável",
+      "Moderadamente confortável",
+      "Tenho dificuldades"
+    ]
+  },
+  "E3": {
+    "label": "Quando está realizando algo com outras pessoas, como se sente quando a maioria decide algo diferente da sua opinião?",
+    "type": "text"
+  },
+  "E4": {
+    "label": "Como você se sente ao conversar com pessoas preocupadas ou fragilizadas?",
+    "type": "choice",
+    "options": [
+      "Bem",
+      "Médio",
+      "Preciso desenvolver"
+    ]
+  },
+  "E5": {
+    "label": "Se você estiver com dificuldade em realizar alguma tarefa, pede ajuda?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "E6": {
+    "label": "Descreva como você pede ajuda quando não sabe realizar uma atividade",
+    "type": "text"
+  },
+  "E7": {
+    "label": "Imagine que você está conduzindo um carro numa avenida com limite de 30 km/h. Você não concorda com o limite e tem a opção de escolher a que velocidade passar. O que você escolhe?",
+    "type": "choice",
+    "required": true,
+    "options": [
+      "Passar na velocidade que desejo, sabendo que serei multado",
+      "Não concordo, mas respeito o limite de velocidade"
+    ]
+  },
+  "E8": {
+    "label": "Como você se sente quando precisa realizar uma atividade nova pela primeira vez?",
+    "type": "choice",
+    "options": [
+      "Busco aprender e seguir orientações",
+      "Fico inseguro(a), mas tento",
+      "Evito situações novas"
+    ]
+  },
+  "E9": {
+    "label": "Para você, o que significa tratar uma pessoa com dignidade quando ela está em um momento de fragilidade?",
+    "type": "text"
+  },
+  "E10": {
+    "label": "Você se considera uma pessoa paciente para ouvir e compreender outras pessoas?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Em algumas situações",
+      "Tenho dificuldade"
+    ]
+  },
+  "E11": {
+    "label": "Você se considera uma pessoa pontual ou, devido à vida corrida, costuma estar atrasado? Explique.",
+    "type": "text"
+  },
+  "E12": {
+    "label": "Quando você assume uma responsabilidade, você se preocupa em cumpri-la?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Às vezes",
+      "Não costumo me preocupar tanto"
+    ]
+  },
+  "F1": {
+    "label": "Como você imagina o dia a dia desse curso no SENAC?",
+    "type": "text"
+  },
+  "F2": {
+    "label": "Descreva com suas palavras quais são as atividades executadas por um técnico em enfermagem",
+    "type": "text",
+    "required": true
+  },
+  "F3": {
+    "label": "Você já teve alguma experiência anterior na área deste curso?",
+    "type": "choice",
+    "options": [
+      "Sim, profissional",
+      "Sim, básica (cuidados a pessoas próximas)",
+      "Não tenho experiência, mas conheço um pouco da área",
+      "Nenhuma experiência"
+    ]
+  },
+  "F4": {
+    "label": "Por que você está escolhendo esse curso?",
+    "type": "choice",
+    "options": [
+      "Mudança de carreira",
+      "Crescimento profissional – já atuo na área da saúde",
+      "Gosto da área da saúde",
+      "Questões financeiras",
+      "Gratuidade do curso",
+      "Outra"
+    ]
+  },
+  "F5": {
+    "label": "Você está buscando esse curso para:",
+    "type": "choice",
+    "options": [
+      "Conseguir um emprego fixo na área",
+      "Trabalhar de forma autônoma na área",
+      "Apenas ter o certificado – não pretendo trabalhar na área",
+      "Outra"
+    ]
+  },
+  "F6": {
+    "label": "Cite uma característica sua que você acredita que será importante na área da enfermagem",
+    "type": "text"
+  },
+  "F7": {
+    "label": "Há alguma informação importante que você gostaria de compartilhar antes de começar?",
+    "type": "text"
+  },
+  "M2-1": {
+    "label": "Dessas atividades, quais despertam maior interesse em você?",
+    "type": "multi",
+    "options": [
+      "Assistência direta ao paciente",
+      "Cuidados de higiene e conforto",
+      "Administração de medicamentos",
+      "Monitoramento de sinais vitais",
+      "Realização de procedimentos de enfermagem",
+      "Promoção e prevenção da saúde",
+      "Atuação em hospitais, clínicas, UBS e instituições de longa permanência"
+    ]
+  },
+  "M2-2": {
+    "label": "Existe alguma dessas atividades que gere insegurança ou desconforto?",
+    "type": "multi",
+    "options": [
+      "Assistência direta ao paciente",
+      "Cuidados de higiene e conforto",
+      "Administração de medicamentos",
+      "Monitoramento de sinais vitais",
+      "Realização de procedimentos de enfermagem",
+      "Promoção e prevenção da saúde",
+      "Atuação em hospitais, clínicas, UBS e instituições de longa permanência",
+      "Nenhuma dessas atividades me gera insegurança ou desconforto"
+    ]
+  },
+  "M2-3": {
+    "label": "Após conhecer melhor essas atribuições, seu interesse pelo curso:",
+    "type": "choice",
+    "options": [
+      "Aumentou",
+      "Permaneceu igual",
+      "Diminuiu"
+    ]
+  },
+  "M2-4": {
+    "label": "Você já havia refletido sobre essas situações?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-5": {
+    "label": "Como acredita que reagiria diante dessas situações?",
+    "type": "text"
+  },
+  "M2-6": {
+    "label": "Do que você tem medo ao pensar em atuar na área de enfermagem?",
+    "type": "multi",
+    "options": [
+      "Erro técnico",
+      "Carga emocional",
+      "Insegurança teórica",
+      "Adaptação à rotina",
+      "Biossegurança"
+    ]
+  },
+  "M2-7": {
+    "label": "Quais desses temas lhe despertam mais interesse?",
+    "type": "multi",
+    "options": [
+      "Habilidades de comunicação",
+      "Farmacologia",
+      "Cálculos",
+      "Leitura e interpretação de documentos",
+      "Anotações e registros",
+      "Uso de tecnologias",
+      "Informática",
+      "Habilidades manuais",
+      "Ética profissional",
+      "Relacionamento interpessoal",
+      "Gestão de conflitos",
+      "Gestão emocional",
+      "Contato com secreções e ambientes insalubres"
+    ]
+  },
+  "M2-8": {
+    "label": "Quais desses temas lhe parecem mais desafiadores?",
+    "type": "multi",
+    "options": [
+      "Habilidades de comunicação",
+      "Farmacologia",
+      "Cálculos",
+      "Leitura e interpretação de documentos",
+      "Anotações e registros",
+      "Uso de tecnologias",
+      "Informática",
+      "Habilidades manuais",
+      "Ética profissional",
+      "Relacionamento interpessoal",
+      "Gestão de conflitos",
+      "Gestão emocional",
+      "Contato com secreções e ambientes insalubres"
+    ]
+  },
+  "M2-9": {
+    "label": "Você se sente disposto a criar estratégias para desenvolver os pontos mais desafiadores?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-10": {
+    "label": "Sente-se disposto a trabalhar na metodologia com o aluno como protagonista?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-11": {
+    "label": "Você se considera alguém que busca informações e soluções quando encontra dificuldades?",
+    "type": "choice",
+    "options": [
+      "Sim, frequentemente",
+      "Às vezes",
+      "Raramente"
+    ]
+  },
+  "M2-12": {
+    "label": "Quando não compreende um conteúdo, o que costuma fazer?",
+    "type": "choice",
+    "options": [
+      "Procuro estudar novamente",
+      "Busco ajuda com colegas",
+      "Busco ajuda com professores",
+      "Aguardo uma nova explicação",
+      "Deixo para lá"
+    ]
+  },
+  "M2-13": {
+    "label": "Como avalia sua disposição para estudar fora do horário das aulas?",
+    "type": "choice",
+    "options": [
+      "Muito alta",
+      "Alta",
+      "Moderada",
+      "Baixa"
+    ]
+  },
+  "M2-14": {
+    "label": "Estaria disposto(a) a participar de atividades de apoio e recuperação?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-15": {
+    "label": "Como se sente em relação ao trabalho em grupo?",
+    "type": "choice",
+    "options": [
+      "Muito confortável",
+      "Confortável",
+      "Tenho algumas dificuldades",
+      "Tenho bastante dificuldade"
+    ]
+  },
+  "M2-16": {
+    "label": "Em um trabalho em grupo, qual costuma ser sua postura?",
+    "type": "choice",
+    "options": [
+      "Assumo responsabilidades e colaboro",
+      "Participo quando solicitado",
+      "Tenho dificuldade em trabalhar em equipe"
+    ]
+  },
+  "M2-17": {
+    "label": "Sente-se confortável para apresentar ideias, opiniões ou resultados?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-18": {
+    "label": "Como costuma lidar com opiniões diferentes das suas?",
+    "type": "text"
+  },
+  "M2-19": {
+    "label": "Está disposto a seguir as regras do curso?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-20": {
+    "label": "Está disposto a aprender a usar os ambientes virtuais e ferramentas digitais?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-21": {
+    "label": "Acredita que esse modelo de aprendizagem combina com seu perfil?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Parcialmente",
+      "Não"
+    ]
+  },
+  "M2-22": {
+    "label": "Explique sua resposta anterior",
+    "type": "text"
+  },
+  "M2-23": {
+    "label": "O que o Senac pode oferecer para apoiar sua aprendizagem e o que dependerá do seu comprometimento?",
+    "type": "text"
+  },
+  "M2-24": {
+    "label": "Existe algum aspecto que faça você repensar sua decisão de matrícula?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-25": {
+    "label": "Se sim, quais aspectos?",
+    "type": "text"
+  },
+  "M2-26": {
+    "label": "Você compreende qual será o papel do professor e do aluno? Explique",
+    "type": "text"
+  },
+  "M2-27": {
+    "label": "Ciente das 400 horas de estágio obrigatório a cumprir nos períodos do calendário?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-28": {
+    "label": "Ciente de que o estágio é aquele para o qual o aluno é direcionado pelo SENAC?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-29": {
+    "label": "O estágio não é garantido no mesmo horário do curso. Ciente e de acordo?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-30": {
+    "label": "Ciente de que faltas no estágio podem atrasar a conclusão do curso?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-31": {
+    "label": "Você já conhecia essas exigências?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-32": {
+    "label": "Após conhecê-las, está ciente da necessidade de atendê-las?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-33": {
+    "label": "Caso a resposta anterior seja não, justifique",
+    "type": "text"
+  },
+  "M2-34": {
+    "label": "Está disposto a participar de projetos integradores e práticos?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-35": {
+    "label": "Ciente e de acordo com o modelo pedagógico SENAC (MPS)?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-36": {
+    "label": "Existe algo mais que gostaria de compartilhar sobre sua trajetória?",
+    "type": "text"
+  },
+  "M2-37": {
+    "label": "Compreende e está ciente das regras de frequência, do mínimo de 75% e da carga horária de estágio?",
+    "type": "choice",
+    "options": [
+      "Sim, já havia compreendido",
+      "Sim, não havia compreendido",
+      "Não"
+    ]
+  },
+  "M2-38": {
+    "label": "Confirmação: existe algum aspecto que faça você repensar sua decisão de matrícula?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ]
+  },
+  "M2-39": {
+    "label": "Justifique a resposta anterior",
+    "type": "text"
+  },
+  "M2-40": {
+    "label": "Diante de todos os pontos apresentados, está certo da sua escolha?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Estou em dúvida",
+      "Acho que este curso não é a opção mais adequada para o meu perfil"
+    ]
+  },
+  "M2-41": {
+    "label": "Se necessário, justifique",
+    "type": "text"
+  },
+  "M2-42": {
+    "label": "Solicitação de aproveitamento?",
+    "type": "choice",
+    "options": [
+      "Sim",
+      "Não"
+    ],
+    "help": "O Plano de Curso prevê aproveitamento de conhecimentos anteriores por protocolo de avaliação de competências."
+  },
+  "M2-43": {
+    "label": "Observações sobre aproveitamento",
+    "type": "text"
+  },
+  "M2-44": {
+    "label": "Observações do entrevistador sobre a entrevista",
+    "type": "text"
+  },
+  "M2-45": {
+    "label": "Nome do entrevistador",
+    "type": "user"
+  },
+  "M2-46": {
+    "label": "Data da entrevista",
+    "type": "date"
+  }
+}

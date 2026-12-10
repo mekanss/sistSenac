@@ -39,3 +39,10 @@ CREATE TABLE IF NOT EXISTS notes (
   user_id integer NOT NULL REFERENCES app_users(id),
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE app_users ADD COLUMN IF NOT EXISTS role text NOT NULL DEFAULT 'admin' CHECK (role IN ('admin','interviewer','viewer'));
+ALTER TABLE candidates ADD COLUMN IF NOT EXISTS tracking jsonb NOT NULL DEFAULT '{}';
+ALTER TABLE candidates ADD COLUMN IF NOT EXISTS created_at timestamptz;
+ALTER TABLE candidates ADD COLUMN IF NOT EXISTS created_by integer REFERENCES app_users(id);
+ALTER TABLE candidates ADD COLUMN IF NOT EXISTS updated_at timestamptz;
+ALTER TABLE candidates ADD COLUMN IF NOT EXISTS updated_by integer REFERENCES app_users(id);

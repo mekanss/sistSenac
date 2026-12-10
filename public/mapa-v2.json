@@ -1,0 +1,554 @@
+[
+  [
+    1,
+    "Nome completo",
+    "Campo Candidato (cadastro e Momento 1)",
+    "Sem coluna de nome no CSV; gera iniciais"
+  ],
+  [
+    2,
+    "Idade",
+    "Momento 1, A2",
+    "Passa a ter validação de 16 e de 18 anos"
+  ],
+  [
+    3,
+    "Telefone",
+    "—",
+    "Descartado por privacidade"
+  ],
+  [
+    4,
+    "E-mail",
+    "—",
+    "Descartado por privacidade"
+  ],
+  [
+    5,
+    "Autoriza contato por e-mail e telefone",
+    "—",
+    "Sem equivalente"
+  ],
+  [
+    6,
+    "Observação (onde se anota a senha)",
+    "numero_senha no cadastro",
+    "Extrair apenas o número"
+  ],
+  [
+    7,
+    "Como imagina o dia a dia do curso",
+    "Momento 1, F1",
+    "Linha de base"
+  ],
+  [
+    8,
+    "Experiência anterior na área",
+    "Momento 1, F3",
+    "Direta"
+  ],
+  [
+    9,
+    "O que motivou a escolher o curso",
+    "Momento 1, F4",
+    "Direta"
+  ],
+  [
+    10,
+    "Objetivos profissionais a curto prazo",
+    "Momento 1, F5",
+    "Direta"
+  ],
+  [
+    11,
+    "Pontos do perfil ligados à enfermagem",
+    "Momento 1, F6",
+    "Reescrita como \"cite uma característica\""
+  ],
+  [
+    12,
+    "Disposição para estudar continuamente",
+    "—",
+    "Sem equivalente direto; absorvida pela escala de gosto por estudar e pela disposição de leitura e escrita"
+  ],
+  [
+    13,
+    "Atividades que despertam interesse",
+    "Momento 2, M2-1",
+    "Múltipla escolha"
+  ],
+  [
+    14,
+    "Atividades que geram insegurança",
+    "Momento 2, M2-2",
+    "Múltipla escolha"
+  ],
+  [
+    15,
+    "Diferença entre enfermeiro e técnico",
+    "—",
+    "Sem equivalente; decidir se entra como questão nova"
+  ],
+  [
+    16,
+    "Interesse após conhecer as atribuições",
+    "Momento 2, M2-3",
+    "Comparar com F1"
+  ],
+  [
+    17,
+    "Já havia refletido sobre essas situações",
+    "Momento 2, M2-4",
+    "Direta"
+  ],
+  [
+    18,
+    "Como reagiria diante dessas situações",
+    "Momento 2, M2-5",
+    "Direta"
+  ],
+  [
+    19,
+    "Medos ao atuar na enfermagem",
+    "Momento 2, M2-6",
+    "Múltipla escolha"
+  ],
+  [
+    20,
+    "Gosta de estudar",
+    "Momento 1, D1",
+    "Transformada em escala de 0 a 10"
+  ],
+  [
+    21,
+    "Há quanto tempo parou de estudar",
+    "Momento 1, D2",
+    "Reescrita como tempo desde o fim do Ensino Médio, com opção \"ainda estou cursando\""
+  ],
+  [
+    22,
+    "Matérias com mais facilidade",
+    "Momento 1, D5",
+    "Direta"
+  ],
+  [
+    23,
+    "Matérias com mais dificuldade",
+    "Momento 1, D6",
+    "Direta"
+  ],
+  [
+    24,
+    "Rotina de estudos",
+    "Momento 1, D7",
+    "Direta"
+  ],
+  [
+    25,
+    "Individual ou em equipe",
+    "Momento 1, D8",
+    "Direta"
+  ],
+  [
+    26,
+    "Feedbacks sobre desempenho",
+    "Momento 1, D9",
+    "Direta"
+  ],
+  [
+    27,
+    "Maior dificuldade no curso",
+    "Momento 1, D10",
+    "Múltipla escolha"
+  ],
+  [
+    28,
+    "Temas de maior interesse",
+    "Momento 2, M2-7",
+    "Múltipla escolha"
+  ],
+  [
+    29,
+    "Temas mais desafiadores",
+    "Momento 2, M2-8",
+    "Múltipla escolha"
+  ],
+  [
+    30,
+    "Criar estratégias para pontos desafiadores",
+    "Momento 2, M2-9",
+    "Direta"
+  ],
+  [
+    31,
+    "Disposição para a metodologia ativa",
+    "Momento 2, M2-10",
+    "Direta"
+  ],
+  [
+    32,
+    "Busca informações e soluções",
+    "Momento 2, M2-11",
+    "Direta"
+  ],
+  [
+    33,
+    "O que faz quando não compreende",
+    "Momento 2, M2-12",
+    "Direta"
+  ],
+  [
+    34,
+    "Disposição para estudar fora do horário",
+    "Momento 2, M2-13",
+    "Direta"
+  ],
+  [
+    35,
+    "Apoio e recuperação",
+    "Momento 2, M2-14",
+    "Direta"
+  ],
+  [
+    36,
+    "Como se sente em trabalho em grupo",
+    "Momento 2, M2-15",
+    "Direta"
+  ],
+  [
+    37,
+    "Postura em trabalho em grupo",
+    "Momento 2, M2-16",
+    "Direta"
+  ],
+  [
+    38,
+    "Confortável para apresentar ideias",
+    "Momento 2, M2-17",
+    "Direta"
+  ],
+  [
+    39,
+    "Como lida com opiniões diferentes",
+    "Momento 2, M2-18",
+    "Direta"
+  ],
+  [
+    40,
+    "Disposto a seguir as regras",
+    "Momento 2, M2-19",
+    "Direta"
+  ],
+  [
+    41,
+    "Ambientes virtuais e ferramentas digitais",
+    "Momento 2, M2-20",
+    "Direta"
+  ],
+  [
+    42,
+    "Modelo de aprendizagem combina com o perfil",
+    "Momento 2, M2-21",
+    "Direta"
+  ],
+  [
+    43,
+    "Explique a resposta anterior",
+    "Momento 2, M2-22",
+    "Direta"
+  ],
+  [
+    44,
+    "O que o Senac pode oferecer",
+    "Momento 2, M2-23",
+    "Direta"
+  ],
+  [
+    45,
+    "Repensar a decisão de matrícula",
+    "Momento 2, M2-24",
+    "Direta"
+  ],
+  [
+    46,
+    "Se sim, quais aspectos",
+    "Momento 2, M2-25",
+    "Direta"
+  ],
+  [
+    47,
+    "Papel do professor e do aluno",
+    "Momento 2, M2-26",
+    "Direta"
+  ],
+  [
+    48,
+    "Filhos ou pessoas sob tutela",
+    "Momento 1, B2",
+    "Passou do bloco 6 do Forms para o Momento 1"
+  ],
+  [
+    49,
+    "Possui rede de apoio",
+    "Momento 1, B3",
+    "Passou para o Momento 1, com opção \"não se aplica\""
+  ],
+  [
+    50,
+    "Trabalha ou busca trabalho",
+    "Momento 1, B4",
+    "Passou para o Momento 1"
+  ],
+  [
+    51,
+    "Horário de trabalho atual",
+    "Momento 1, B5",
+    "Passou para o Momento 1, reescrita como entrada e saída"
+  ],
+  [
+    52,
+    "Meios de transporte",
+    "Momento 1, B6",
+    "Múltipla escolha, passou para o Momento 1"
+  ],
+  [
+    53,
+    "Trabalho pode interferir nas aulas",
+    "Momento 1, B7",
+    "Passou para o Momento 1"
+  ],
+  [
+    54,
+    "Ciente das aulas de segunda a sexta",
+    "Momento 1, C1",
+    "Passou para o Momento 1"
+  ],
+  [
+    55,
+    "Ciente do horário das 19h às 22h",
+    "Momento 1, C2",
+    "Reescrita para citar também o turno da manhã, das 9h às 13h"
+  ],
+  [
+    56,
+    "Como pretende conciliar o curso",
+    "Momento 1, B1",
+    "Reescrita como \"como é a sua rotina\""
+  ],
+  [
+    57,
+    "Prejuízo no percentual de faltas",
+    "Momento 1, C3",
+    "Passou para o Momento 1"
+  ],
+  [
+    58,
+    "Internet e computador",
+    "Momento 1, B8",
+    "Passou para o Momento 1"
+  ],
+  [
+    59,
+    "Nível de informática",
+    "Momento 1, B9",
+    "Passou para o Momento 1"
+  ],
+  [
+    60,
+    "Apoio específico ao aprendizado",
+    "Momento 1, B10",
+    "Passou para o Momento 1"
+  ],
+  [
+    61,
+    "Pontualidade e cumprimento de horários",
+    "Momento 1, E11",
+    "Passou para o Momento 1, reescrita"
+  ],
+  [
+    62,
+    "Como garante uma responsabilidade assumida",
+    "Momento 1, E12",
+    "Passou para o Momento 1, reescrita"
+  ],
+  [
+    63,
+    "Reação ao perceber um erro",
+    "Momento 1, E1",
+    "Passou para o Momento 1"
+  ],
+  [
+    64,
+    "Como se sente trabalhando em equipe",
+    "Momento 1, E2",
+    "Passou para o Momento 1"
+  ],
+  [
+    65,
+    "Colabora quando a tarefa não lhe agrada",
+    "—",
+    "Sem equivalente direto; a dimensão é coberta pelo dilema do limite de velocidade"
+  ],
+  [
+    66,
+    "Conversar com pessoas fragilizadas",
+    "Momento 1, E4",
+    "Passou para o Momento 1; opções ajustadas para Bem, Médio, Preciso desenvolver"
+  ],
+  [
+    67,
+    "Confortável para pedir ajuda",
+    "Momento 1, E5",
+    "Passou para o Momento 1"
+  ],
+  [
+    68,
+    "Descreva como pede ajuda",
+    "Momento 1, E6",
+    "Passou para o Momento 1"
+  ],
+  [
+    69,
+    "Regra com que não concorda",
+    "Momento 1, E7",
+    "Transformada no dilema do limite de 30 km/h"
+  ],
+  [
+    70,
+    "Atividade nova pela primeira vez",
+    "Momento 1, E8",
+    "Passou para o Momento 1"
+  ],
+  [
+    71,
+    "Tratar com dignidade em momento de fragilidade",
+    "Momento 1, E9",
+    "Passou para o Momento 1"
+  ],
+  [
+    72,
+    "Paciente para ouvir e compreender",
+    "Momento 1, E10",
+    "Passou para o Momento 1"
+  ],
+  [
+    73,
+    "Ciente das 400h de estágio",
+    "Momento 2, M2-27",
+    "Direta"
+  ],
+  [
+    74,
+    "Estágio direcionado pelo SENAC",
+    "Momento 2, M2-28",
+    "Direta"
+  ],
+  [
+    75,
+    "Estágio não garantido no mesmo horário",
+    "Momento 2, M2-29",
+    "Direta"
+  ],
+  [
+    76,
+    "Conclusão da carga horária e faltas",
+    "Momento 2, M2-30",
+    "Direta"
+  ],
+  [
+    77,
+    "Já conhecia essas exigências",
+    "Momento 2, M2-31",
+    "Direta"
+  ],
+  [
+    78,
+    "Ciente de atender as exigências",
+    "Momento 2, M2-32",
+    "Direta"
+  ],
+  [
+    79,
+    "Justifique se a resposta anterior for não",
+    "Momento 2, M2-33",
+    "Direta"
+  ],
+  [
+    80,
+    "Projetos integradores e práticos",
+    "Momento 2, M2-34",
+    "Direta"
+  ],
+  [
+    81,
+    "Ciente do modelo pedagógico SENAC",
+    "Momento 2, M2-35",
+    "Direta"
+  ],
+  [
+    82,
+    "Algo mais a compartilhar sobre a trajetória",
+    "Momento 2, M2-36",
+    "Direta"
+  ],
+  [
+    83,
+    "Ciente das regras de frequência e 75%",
+    "Momento 2, M2-37",
+    "Direta"
+  ],
+  [
+    84,
+    "Repensar a decisão de matrícula",
+    "Momento 2, M2-38",
+    "Direta"
+  ],
+  [
+    85,
+    "Justifique a resposta anterior",
+    "Momento 2, M2-39",
+    "Direta"
+  ],
+  [
+    86,
+    "Está certo da escolha",
+    "Momento 2, M2-40",
+    "Direta"
+  ],
+  [
+    87,
+    "Justifique a resposta anterior",
+    "Momento 2, M2-41",
+    "Direta"
+  ],
+  [
+    88,
+    "Solicitação de aproveitamento",
+    "Momento 2, M2-42",
+    "Bloco interno"
+  ],
+  [
+    89,
+    "Observações sobre aproveitamento",
+    "Momento 2, M2-43",
+    "Rótulo duplicado no Forms; corrigir"
+  ],
+  [
+    90,
+    "Observações sobre aproveitamento",
+    "Momento 2, M2-44",
+    "Deveria ser \"observações do entrevistador\""
+  ],
+  [
+    91,
+    "Nome do entrevistador",
+    "Momento 2, M2-45",
+    "Preenchido pelo usuário logado"
+  ],
+  [
+    92,
+    "Data da entrevista",
+    "Momento 2, M2-46",
+    "Padrão hoje"
+  ]
+]

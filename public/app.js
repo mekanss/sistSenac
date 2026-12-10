@@ -5,7 +5,8 @@ const view = $('#view');
 const login = $('#login');
 const message = $('#message');
 const shifts = ['Manhã (9h às 13h)', 'Noite (19h às 22h)'];
-const registrationStatuses = ['Aguardando documentação', 'Documentação completa', 'Cadastro cancelado'];
+const registrationStatuses = ['Aguardando documentação', 'Documentação completa', 'Documentação pendente', 'Cadastro cancelado'];
+const studentStatuses = ['Cursando','Aprovado','Reprovado por frequência','Reprovado por competência','Evadido','Transferido','Trancado'];
 const statuses = { pending:'Pendente', draft:'Em andamento', done:'Concluído' };
 const tabs = { central:'Central', registration:'Cadastro de Senha', form:'Formulário do candidato', interview:'Entrevista', class:'Turma', reports:'Relatórios' };
 const reports = { candidate:'Relatório do candidato', internal:'Relatório interno completo', consolidated:'Consolidado da turma', missing:'Faltantes', map:'Mapa Forms', sheet:'Planilha de cadastros' };
@@ -16,8 +17,10 @@ const noteGroups = {
   individual:['Acompanhamento individual',{ general:'Observações gerais', progress:'Avanços observados', difficulties:'Dificuldades recorrentes', minutes:'Registros formalizados em ata', skills:'Competências em desenvolvimento' }]
 };
 const sectionLabels = { A:'Identificação', B:'Rotina e rede de apoio', C:'Horários e compromissos', D:'Histórico de estudos', E:'Situações e atitudes', F:'Expectativas sobre o curso' };
-let state, map, selected, classId, registrationId, noteCandidateId, tab = 'central', report = 'candidate', filter = {};
+let state, map, newMap, questions, selected, classId, registrationId, noteCandidateId, tab = 'central', report = 'candidate', filter = {};
 let busy = false;
+let saveTimer;
+let answerEdit = 0;
 let dirty = false;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const btn = (text, attrs = '', type = '') => `<button type="button" class="${type}" ${attrs}>${esc(text)}</button>`;
@@ -44,6 +47,7 @@ function notify(text='',error=false) {
   message.classList.toggle('error',error);
 }
 function showLogin() {
+  clearTimeout(saveTimer);
   state = null;
   selected = classId = registrationId = noteCandidateId = undefined;
   tab = 'central';
@@ -76,9 +80,22 @@ async function reload() {
   render();
 }
 function render() {
+  clearTimeout(saveTimer);
   dirty=false;
-  nav.innerHTML=Object.entries(tabs).map(([key,label])=>btn(label,`data-tab="${key}" ${tab===key?'aria-current="page"':''}`)).join('');
+  nav.innerHTML=Object.entries(tabs).filter(([key])=>key!=='registration' || state.role!=='viewer').map(([key,label])=>btn(label,`data-tab="${key}" ${tab===key?'aria-current="page"':''}`)).join('');
   view.innerHTML=({central,registration,form:()=>answers('form'),interview:()=>answers('interview'),class:classes,reports:reportView})[tab]();
+  if (state.role!=='admin') {
+    view.querySelectorAll('[data-action="delete"]').forEach(button=>button.remove());
+    view.querySelectorAll('form').forEach(form=>{
+      if (state.role==='viewer' || tab==='class') {
+        form.querySelectorAll('input, textarea, select, button').forEach(control=>{
+          if (!['noteCandidate','linkCandidate'].includes(control.name)) control.disabled=true;
+        });
+      }
+    });
+    if (state.role==='viewer') view.querySelectorAll('[data-tab="registration"]').forEach(button=>button.remove());
+  }
+  updateAge();
 }
 function central() {
   const all=state.candidates;
@@ -94,7 +111,7 @@ function central() {
   return panel('Central','<p class="eyebrow">Visão do ciclo</p><div class="metrics">'+cards.map(([label,value])=>`<div class="metric">${label}<strong>${value}</strong></div>`).join('')+'</div>')+
     '<div class="grid">'+chart('Formulários do candidato',cards.slice(1,4).map(([label,value])=>[label.replace('Formulários ',''),value]))+
     chart('Entrevistas',cards.slice(4,7).map(([label,value])=>[label.replace('Entrevistas ',''),value]))+
-    panel('Distribuição de risco','<p class="muted">Risco não avaliado. A classificação depende de critérios definidos pela equipe.</p>')+
+    panel('Risco · avaliação parcial',`<p class="muted">${all.filter(row=>row.risk.factors.length).length} cadastro(s) com pontos de atenção pelas regras confirmadas. A classificação final depende da tabela completa de pesos.</p>`)+
     chart('Situação de frequência',[
       ['Abaixo de 75%',frequency.filter(isLowFrequency).length],
       ['75% a 80%',frequency.filter(item=>Number(item.frequency)>=75 && Number(item.frequency)<=80).length],
@@ -104,7 +121,7 @@ function central() {
 }
 function badges(item) {
   const age=item.form.A2;
-  return [age!=null && age<16?'Menor de 16':age!=null && age<18?'Menor de 18':'',isLowFrequency(item)?'Risco de reprovação por frequência':''].filter(Boolean).map(text=>` <span class="pill alert">${text}</span>`).join('');
+  return [age!=null && age<16?'Menor de 16':age!=null && age<18?'Menor de 18':'',isLowFrequency(item)?'Risco de reprovação por frequência':item.frequency!=null && Number(item.frequency)<=80?'Atenção à frequência':'',item.tracking?.studentStatus==='Evadido'?'Evadido':''].filter(Boolean).map(text=>` <span class="pill alert">${text}</span>`).join('');
 }
 function registration() {
   const item=candidate(registrationId);
@@ -127,6 +144,70 @@ function registration() {
 function fields(stage) {
   return map.filter(([, ,key])=>key!=='—' && key!=='numero_senha' && !key.startsWith('Candidato') && key.startsWith('M2-')===(stage==='interview'));
 }
+const schemaVersion = values => values._version === 2 || Object.keys(values).length === 0 ? 2 : 1;
+const newFields = stage => Object.entries(questions).filter(([key])=>key.startsWith('M2-')===(stage==='interview'));
+const decisions = ['Mantida a matrícula','Mantida com acompanhamento','Orientado a outro curso','Em análise','Desistência'];
+const interviewActs = [
+  [3,'Ato 2 · A profissão'],[6,'Ato 3 · A realidade da área'],[26,'Ato 4 · O curso'],
+  [37,'Ato 5 · As exigências acadêmicas'],[46,'Ato 6 · Devolutiva e decisão']
+];
+const actGuidance = {
+  'Ato 2 · A profissão':'Apresente as atribuições do técnico, a atuação sob supervisão do enfermeiro e os pilares de humanização, segurança do paciente e postura profissional.',
+  'Ato 3 · A realidade da área':'Converse sobre biossegurança, exposição a situações difíceis e o impacto emocional da rotina profissional.',
+  'Ato 4 · O curso':'Apresente a metodologia ativa, as atividades práticas, o Projeto Integrador e o papel de docentes e alunos.',
+  'Ato 5 · As exigências acadêmicas':'Revise a frequência mínima de 75% e as 400 horas de estágio nos campos indicados pelo Senac, que podem ocorrer em turno diferente das aulas.',
+  'Ato 6 · Devolutiva e decisão':'Retome os pontos discutidos e registre a decisão após ouvir o candidato.'
+};
+function checks(key, label, options, values, radio = false) {
+  return `<fieldset class="choices"><legend>${esc(label)}</legend><div>${options.map(value=>`<label><input type="${radio?'radio':'checkbox'}" name="${esc(key)}" value="${esc(value)}" ${values.includes(value)?'checked':''}> ${esc(value)}</label>`).join('')}</div></fieldset>`;
+}
+function fieldV2(key,field,values,item) {
+  const {label,type,required,options,help}=field;
+  const title=label+(required?' · obrigatório':'');
+  const value=values[key];
+  let output;
+  if (type==='multi') output=checks(key,title,options,value||[]);
+  else if (type==='choice') output=select(key,title,options,value);
+  else if (type==='scale') output=checks(key,title,Array.from({length:11},(_,i)=>String(i)),value==null?[]:[String(value)],true);
+  else if (type==='integer') output=input(key,title,value,'type="number" min="14" max="99"');
+  else if (type==='date') output=input(key,title,value||state.today,'type="date"');
+  else if (type==='name') output=input(key,title,item.registration.name,'readonly');
+  else if (type==='user') output=input(key,title,value||state.user,'readonly');
+  else output=area(key,title,value);
+  return output+(help?`<p class="muted">${esc(help)}</p>`:'');
+}
+function riskPanel(item, formOnly=false) {
+  const factors=item.risk.factors.filter(factor=>!formOnly || factor.stage==='form').sort((a,b)=>b.points-a.points);
+  return '<p class="muted">Avaliação parcial · '+(factors.length ? factors.reduce((sum,f)=>sum+f.points,0)+' pontos pelas regras documentadas.' : 'Nenhum ponto identificado pelas regras documentadas.')+' Classificação final pendente.</p>'+
+    (factors.length?table(['Questão','Ponto de atenção','Dimensão','Pontos'],factors.map(f=>[esc(f.key),esc(f.reason),esc(f.dimension),f.points])):'');
+}
+function formV2(stage,item) {
+  const interview=stage==='interview';
+  const values=item[stage];
+  const groups={};
+  for (const [key,field] of newFields(stage)) {
+    const group=interview?interviewActs.find(([max])=>Number(key.slice(3))<=max)[1]:sectionLabels[key[0]];
+    (groups[group]??=[]).push(fieldV2(key,field,values,item));
+  }
+  let opening;
+  if (interview) {
+    const factors=item.risk.factors.filter(f=>f.stage==='form').sort((a,b)=>b.points-a.points).slice(0,3);
+    opening='<fieldset><legend>Preparação · Momento 1</legend>'+riskPanel(item,true)+
+      table(['Expectativa sobre o curso (F1)','Atuação do técnico (F2)','Interesse após a apresentação (M2-3)'],[[esc(item.form.F1||'—'),esc(item.form.F2||'—'),esc(values['M2-3']||'—')]])+'</fieldset>'+
+      '<fieldset><legend>Ato 1 · Acolhida e retomada</legend>'+
+      (factors.length?checks('reviewedPoints','Pontos retomados',factors.map(f=>f.key),values.reviewedPoints??factors.map(f=>f.key)):'')+
+      select('availability','Confirmação da disponibilidade',['Confirmado','Corrigido','Não se aplica'],values.availability)+
+      area('availabilityNotes','Observações sobre disponibilidade',values.availabilityNotes)+'</fieldset>';
+  } else {
+    opening='<fieldset><legend>O que você precisa saber antes de responder</legend><ul><li>Curso Técnico em Enfermagem, eixo Ambiente e Saúde.</li><li>1.600 horas em 18 unidades curriculares.</li><li>Aulas de segunda a sexta-feira, das 9h às 13h ou das 19h às 22h.</li><li>400 horas de estágio em quatro momentos, pela manhã ou à tarde, conforme o calendário.</li><li>Frequência mínima de 75%.</li><li>Requisitos de acesso: 16 anos completos e Ensino Médio cursando ou concluído. Menores de 18 precisam de responsável legal na matrícula.</li></ul></fieldset>'+
+      '<p class="muted" id="age-alert"></p>';
+  }
+  return `<p class="pill">${status(item,stage+'_status')}</p><form data-form="${stage}" data-revision="2">${opening}
+    ${Object.entries(groups).map(([label,items])=>`<fieldset><legend>${esc(label)}</legend>${actGuidance[label]?`<p class="muted">${esc(actGuidance[label])}</p>`:''}${items.join('')}</fieldset>`).join('')}
+    ${interview?select('decision','Decisão da entrevista',decisions,values.decision):''}
+    <p class="muted" aria-live="polite" data-autosave></p>
+    <div class="actions">${item[stage+'_status']!=='done'?submit('Salvar rascunho','draft'):''}${submit(item[stage+'_status']==='done'?'Atualizar respostas':'Concluir','done')}</div></form>`;
+}
 function answers(stage) {
   const interview=stage==='interview';
   const rows=interview?state.candidates.filter(eligible):state.candidates;
@@ -142,6 +223,8 @@ function answers(stage) {
   }
   let body=candidateSelect(rows);
   if (!item) return output+panel(title,body+`<p class="muted">${interview?'Selecione um candidato com formulário concluído.':'Selecione um cadastro para abrir o formulário.'}</p>`);
+  if (item.registration.status==='Cadastro cancelado') return output+panel(title,body+'<p class="pill alert">Cadastro cancelado.</p>');
+  if (schemaVersion(item[stage])===2) return output+panel(title,body+formV2(stage,item));
   const values=item[stage];
   const groups={};
   for (const [,label,key,note] of fields(stage)) {
@@ -169,8 +252,19 @@ function classes() {
   if (!klass) return panel('Identificação da turma',body);
   const linked=state.candidates.filter(row=>row.class_id===classId);
   const picked=candidate(noteCandidateId);
-  body+=table(['Senha','Aluno','Frequência'],linked.map(row=>[row.ticket,esc(row.registration.name),row.frequency==null?'—':esc(row.frequency)+'%']));
-  body+=`<form data-form="link"><div class="grid">${candidateSelect(state.candidates,noteCandidateId,'linkCandidate')}${input('frequency','Frequência (%)',picked?.class_id===classId?picked.frequency:'','type="number" min="0" max="100" step="0.01"')}</div>${submit('Salvar vínculo e frequência')}</form>`;
+  body+=table(['Senha','Aluno','Frequência','Situação','UCs desenvolvidas','UCs pendentes'],linked.map(row=>[
+    row.ticket,esc(row.registration.name)+badges(row),row.frequency==null?'—':esc(row.frequency)+'%',esc(row.tracking?.studentStatus||'—'),
+    Object.values(row.tracking?.marks||{}).filter(mark=>mark==='D').length,
+    (18-Object.values(row.tracking?.marks||{}).filter(mark=>mark==='D').length)+
+      (Object.values(row.tracking?.marks||{}).includes('ND')?' <span class="pill danger">ND</span>':'')
+  ]));
+  const tracking=picked?.class_id===classId?picked.tracking||{}:{};
+  const scoring=picked?'<fieldset><legend>Menções por unidade curricular</legend><p class="muted">A, PA e NA durante o processo. D ou ND na conclusão.</p><div class="grid">'+
+    Array.from({length:18},(_,index)=>index+1).map(n=>select('uc'+n,'UC '+n,['A','PA','NA','D','ND'],tracking.marks?.[n])).join('')+'</div></fieldset>':'';
+  body+=`<form data-form="link"><div class="grid">${candidateSelect(state.candidates,noteCandidateId,'linkCandidate')}${input('frequency','Frequência (%)',picked?.class_id===classId?picked.frequency:'','type="number" min="0" max="100" step="0.01"')}</div>
+    ${picked?select('studentStatus','Situação do aluno',studentStatuses,tracking.studentStatus)+area('studentNotes','Observação de acompanhamento',tracking.studentNotes):''}
+    ${scoring}${submit('Salvar vínculo e frequência')}</form>`;
+
   return panel('Identificação da turma',body)+Object.entries(noteGroups).map(([kind,[title,labels]])=>{
     const notes=state.notes.filter(row=>row.class_id===classId && row.kind===kind);
     const form=`<form data-form="note" data-kind="${kind}">${candidateSelect(linked,noteCandidateId,'noteCandidate')}
@@ -187,8 +281,8 @@ function reportView() {
   const item=candidate(selected);
   let content='';
   if (report==='map') {
-    content=panel('Mapa Forms · questões 1 a 92','<p>Forms 1–6: identificação e privacidade; 7–12: Formulário do Candidato, bloco F; 13–17: Entrevista, Atos 2 e 3; 48–60: deslocadas para Formulário do Candidato. Consolide colunas de múltipla escolha em listas. Telefone, e-mail e autorização de contato são descartados.</p>'+
-      table(['Forms','Enunciado resumido','Destino no sistema','Observação'],map.map(row=>row.map(esc))));
+    content=panel('Mapa Forms · questões 1 a 92','<p>Correspondência com o Microsoft Forms · versão dos anexos.</p>'+
+      table(['Forms','Enunciado resumido','Destino no sistema','Observação'],newMap.map(row=>row.map(esc))));
   } else if (report==='sheet') {
     const sheet=rows.filter(row=>(!filter.shift || row.registration.shift===filter.shift) && (!filter.status || row.registration.status===filter.status));
     const params=new URLSearchParams();
@@ -199,13 +293,21 @@ function reportView() {
       <a class="button primary no-print" href="/api/export.xlsx?${esc(params.toString())}" download>Baixar Excel</a>`+
       table(['Senha','Iniciais','Turma','Horário','Situação','Formulário','Entrevista','Frequência'],sheet.map(row=>[row.ticket,esc(row.registration.initials),esc(classById(row.class_id)?.code||'—'),esc(row.registration.shift),esc(row.registration.status),status(row,'form_status'),status(row,'interview_status'),row.frequency==null?'—':esc(row.frequency)+'%'])));
   } else if (report==='consolidated' || report==='missing') {
-    const list=report==='missing'?rows.filter(row=>row.registration.status!=='Cadastro cancelado' && row.interview_status!=='done'):rows;
-    content=panel(reports[report],`<div class="no-print">${picker}</div>`+table(['Senha','Iniciais','Formulário','Entrevista','Frequência'],list.map(row=>[row.ticket,esc(row.registration.initials),status(row,'form_status'),status(row,'interview_status'),row.frequency==null?'—':esc(row.frequency)+'%'])));
+    const list=report==='missing'?rows.filter(row=>row.registration.status!=='Cadastro cancelado' && (row.form_status!=='done' || row.interview_status!=='done')):rows;
+    const metrics=report==='consolidated'?`<p>${rows.length} cadastro(s) · ${rows.filter(row=>row.form_status==='done').length} formulário(s) concluído(s) · ${rows.filter(row=>row.interview_status==='done').length} entrevista(s) concluída(s) · ${rows.filter(row=>row.tracking?.studentStatus==='Evadido').length} caso(s) de evasão</p>`:'';
+    
+    content=panel(reports[report],`<div class="no-print">${picker}</div>`+metrics+table(['Senha','Iniciais','Formulário','Entrevista','Frequência','Situação'],list.map(row=>[row.ticket,esc(row.registration.initials),status(row,'form_status'),status(row,'interview_status'),row.frequency==null?'—':esc(row.frequency)+'%',esc(row.tracking?.studentStatus||'—')])));
   } else {
     const internal=report==='internal';
     content=panel(reports[report],`<div class="no-print">${candidateSelect(state.candidates)}</div>`+(item?
-      `<h3>${esc(item.registration.name)} · senha ${item.ticket}</h3><p>${esc(item.registration.shift)} · ${esc(item.registration.status)}</p>`+
-      table(['Campo','Resposta'],['form',...(internal?['interview']:[])].flatMap(stage=>fields(stage).filter(([, ,key])=>Object.hasOwn(item[stage],key)).map(([,label,key])=>[esc(label),esc(Array.isArray(item[stage][key])?item[stage][key].join(', '):item[stage][key])])))+
+      `<h3>${internal?esc(item.registration.name)+' · ':''}Senha ${item.ticket}</h3><p>${esc(item.registration.shift)} · ${esc(item.registration.status)}</p>`+
+      table(['Campo','Resposta'],['form',...(internal?['interview']:[])].flatMap(stage=>{
+        const values=item[stage];
+        const entries=schemaVersion(values)===2?newFields(stage):fields(stage).map(([,label,key])=>[key,{label}]);
+        return entries.filter(([key])=>key!=='A1' && Object.hasOwn(values,key)).map(([key,{label}])=>[esc(label),esc(Array.isArray(values[key])?values[key].join(', '):values[key])]);
+      }))+
+      (internal?'<h3>Avaliação de risco</h3>'+riskPanel(item)+
+        (item.interview.decision?`<p>Decisão registrada: ${esc(item.interview.decision)}</p>`:''):'')+
       (internal?'<h3>Acompanhamento</h3>'+table(['Registro','Responsável','Detalhes'],state.notes.filter(note=>note.candidate_id===item.id).map(note=>[esc(noteGroups[note.kind][0]),esc(note.username),Object.entries(note.data).filter(([,value])=>value).map(([key,value])=>`<div><strong>${esc(noteGroups[note.kind][1][key])}</strong> ${esc(value)}</div>`).join('')])):'')
       :'<p class="muted">Selecione um cadastro para gerar este relatório.</p>'));
   }
@@ -213,6 +315,7 @@ function reportView() {
 }
 async function perform(task,success,control) {
   if (busy) return;
+  clearTimeout(saveTimer);
   busy=true;
   if (control) control.disabled=true;
   notify();
@@ -259,7 +362,10 @@ document.addEventListener('click',event=>{
   }
 });
 view.addEventListener('input',event=>{
-  if (event.target.closest('form') && !['linkCandidate','noteCandidate'].includes(event.target.name)) dirty=true;
+  const form=event.target.closest('form');
+  if (form && !['linkCandidate','noteCandidate'].includes(event.target.name)) dirty=true;
+  if (event.target.name==='A2') updateAge();
+  if (form?.dataset.revision==='2') scheduleSave(form);
 });
 view.addEventListener('change',event=>{
   const {name,value}=event.target;
@@ -296,15 +402,7 @@ document.addEventListener('submit',event=>{
       registrationId=saved.id;
     }
     if (type==='form' || type==='interview') {
-      const payload={};
-      for (const [, ,key,note] of fields(type)) {
-        const value=data[key]?.trim();
-        if (!value) continue;
-        if (key==='A2' || key==='D1') payload[key]=Number(value);
-        else if (note==='Múltipla escolha') payload[key]=value.split(/\r?\n/).map(item=>item.trim()).filter(Boolean);
-        else payload[key]=value;
-      }
-      await api(`/answers/${type}/${selected}`,'PUT',{answers:payload,status:event.submitter?.value || 'draft',version:candidate(selected).version});
+      await saveAnswers(form,event.submitter?.value || 'draft');
     }
     if (type==='class') {
       const saved=await api('/classes','POST',{...data,id:classId,version:classById(classId)?.version});
@@ -313,7 +411,8 @@ document.addEventListener('submit',event=>{
     if (type==='link') {
       const current=candidate(Number(data.linkCandidate));
       if (!current) throw new Error('Selecione um cadastro.');
-      await api('/class-link','PUT',{id:current.id,classId,version:current.version,frequency:data.frequency===''?null:Number(data.frequency)});
+      await api('/class-link','PUT',{id:current.id,classId,version:current.version,frequency:data.frequency===''?null:Number(data.frequency),studentStatus:data.studentStatus,studentNotes:data.studentNotes,
+        marks:Object.fromEntries(Array.from({length:18},(_,i)=>i+1).map(n=>[n,data['uc'+n]||'']))});
     }
     if (type==='note') {
       await api('/notes','POST',{...data,kind:form.dataset.kind,classId,candidateId:Number(data.noteCandidate)});
@@ -322,14 +421,72 @@ document.addEventListener('submit',event=>{
     await reload();
   },form.id==='login-form'?'':'Registro salvo.',event.submitter);
 });
+function updateAge() {
+  const alert=$('#age-alert');
+  if (!alert) return;
+  const age=view.querySelector('[name=A2]')?.value;
+  alert.textContent=age && Number(age)<16?'Atenção: idade abaixo de 16 anos. Menores de 18 precisam de responsável legal na matrícula.':
+    age && Number(age)<18?'Atenção: menores de 18 precisam de responsável legal na matrícula.':'';
+}
+async function saveAnswers(form,status) {
+  const stage=form.dataset.form;
+  const data=new FormData(form);
+  const payload={};
+  if (form.dataset.revision==='2') {
+    for (const [key,{type}] of newFields(stage)) {
+      const value=data.get(key)?.trim();
+      if (type==='multi') payload[key]=data.getAll(key);
+      else if (value) payload[key]=type==='integer'||type==='scale'?Number(value):value;
+    }
+    if (stage==='interview') {
+      for (const key of ['decision','availability','availabilityNotes']) payload[key]=data.get(key);
+      payload.reviewedPoints=data.getAll('reviewedPoints');
+    }
+  } else {
+    for (const [, ,key,note] of fields(stage)) {
+      const value=data.get(key)?.trim();
+      if (!value) continue;
+      if (key==='A2' || key==='D1') payload[key]=Number(value);
+      else if (note==='Múltipla escolha') payload[key]=value.split(/\r?\n/).map(item=>item.trim()).filter(Boolean);
+      else payload[key]=value;
+    }
+  }
+  const item=candidate(selected);
+  const saved=await api(`/answers/${stage}/${selected}`,'PUT',{answers:payload,status,version:item.version});
+  item[stage]=saved.answers;
+  item.version++;
+  item[stage+'_status']=status;
+}
+function scheduleSave(form) {
+  clearTimeout(saveTimer);
+  const edit=++answerEdit;
+  if (candidate(selected)?.[form.dataset.form+'_status']==='done') return;
+  saveTimer=setTimeout(async()=>{
+    if (!form.isConnected || busy || !form.checkValidity()) return;
+    busy=true;
+    const feedback=form.querySelector('[data-autosave]');
+    try {
+      await saveAnswers(form,'draft');
+      if (edit===answerEdit) dirty=false;
+      feedback.textContent='Rascunho salvo.';
+    } catch (error) {
+      feedback.textContent=error.message;
+    } finally {
+      busy=false;
+      if (form.isConnected && edit!==answerEdit) scheduleSave(form);
+    }
+  },850);
+}
 window.addEventListener('beforeunload',event=>{
   if (dirty) event.preventDefault();
 });
 (async()=>{
   try {
-    const response=await fetch('/mapa.json');
-    if (!response.ok) throw new Error('Não foi possível carregar o Mapa Forms.');
-    map=await response.json();
+    [map,newMap,questions]=await Promise.all(['/mapa.json','/mapa-v2.json','/questionarios.json'].map(async url=>{
+      const response=await fetch(url);
+      if (!response.ok) throw new Error('Não foi possível carregar os questionários.');
+      return response.json();
+    }));
     await reload();
   } catch (error) {
     showLogin();
